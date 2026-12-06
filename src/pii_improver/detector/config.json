@@ -1,0 +1,87 @@
+{
+  "guard": {
+    "model": "hivetrace/gliner-guard-uniencoder",
+    "revision": "5644cdb7c953463fa3a370e76617c03c2dd29f92",
+    "threshold": 0.5,
+    "chunk_words": 128,
+    "chunk_overlap": 32
+  },
+  "labels": {
+    "person": [
+      "PERSON",
+      "A person's full name, surname, first name or initials, including Russian inflected names."
+    ],
+    "address": [
+      "ADDRESS",
+      "A complete physical or postal address, country, city, street, building or apartment."
+    ],
+    "email": [
+      "EMAIL",
+      "An email address."
+    ],
+    "phone": [
+      "PHONE",
+      "A telephone number, including Russian mobile and landline numbers."
+    ],
+    "card_number": [
+      "CREDIT_CARD",
+      "A payment card number, not its security code."
+    ],
+    "cvc": [
+      "CVC",
+      "A three or four digit payment card security code, CVV or CVC."
+    ],
+    "passport": [
+      "PASSPORT",
+      "A Russian passport series and number."
+    ],
+    "inn": [
+      "INN",
+      "A Russian taxpayer identification number, INN, of ten or twelve digits."
+    ],
+    "kpp": [
+      "KPP",
+      "A Russian tax registration reason code, KPP, of nine digits."
+    ],
+    "ogrn": [
+      "OGRN",
+      "A Russian company state registration number, OGRN, of thirteen digits."
+    ],
+    "ogrnip": [
+      "OGRNIP",
+      "A Russian sole proprietor registration number, OGRNIP, of fifteen digits."
+    ],
+    "snils": [
+      "SNILS",
+      "A Russian personal pension insurance number, SNILS."
+    ],
+    "oms": [
+      "OMS",
+      "A Russian compulsory medical insurance policy number, OMS."
+    ],
+    "driver_license": [
+      "DRIVER_LICENSE",
+      "A driver's license series and number."
+    ],
+    "military_id": [
+      "MILITARY_ID",
+      "A military identity document series and number."
+    ],
+    "birth_certificate": [
+      "BIRTH_CERTIFICATE",
+      "A birth certificate series and number."
+    ],
+    "token": [
+      "TOKEN",
+      "A secret API key, access token, bearer token or recovery key."
+    ],
+    "url": [
+      "URL",
+      "A web URL including its path."
+    ],
+    "ip_address": [
+      "IP_ADDRESS",
+      "An IPv4 or IPv6 network address."
+    ]
+  }
+}
