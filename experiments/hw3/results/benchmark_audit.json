@@ -1,0 +1,35 @@
+{
+  "predictions_sha256": {
+    "guard_regex_before.jsonl": "17530d7747c68b350ca3576ffafaeeb3ee7cb75748488800a1a415eedeab8ad8",
+    "guard_regex_after.jsonl": "f7eb827357d590f0f514e9df48b042c21c8d3a1797bf52a2cafdf2372612dd78"
+  },
+  "normalized_texts": 0,
+  "templates_after_merging": 3,
+  "training_documents": 12,
+  "synthetic_documents": 0,
+  "matched_documents": {
+    "domain": 4,
+    "entity": 1
+  },
+  "remaining_domain_documents": 896,
+  "domain_without_shared_templates": {
+    "before": {
+      "tp": 463,
+      "fp": 459,
+      "fn": 290,
+      "precision": 0.5021691973969631,
+      "recall": 0.6148738379814077,
+      "f1": 0.5528358208955224,
+      "f2": 0.5884595831215048
+    },
+    "after": {
+      "tp": 683,
+      "fp": 95,
+      "fn": 70,
+      "precision": 0.877892030848329,
+      "recall": 0.9070385126162018,
+      "f1": 0.8922273024167211,
+      "f2": 0.9010554089709762
+    }
+  }
+}

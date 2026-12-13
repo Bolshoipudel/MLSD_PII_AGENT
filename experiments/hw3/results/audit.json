@@ -1,0 +1,36 @@
+{
+  "archive_golden_ids": {
+    "train": 606,
+    "val": 124
+  },
+  "sizes": {
+    "fit": 2825,
+    "validation": 403,
+    "final": 3228,
+    "golden": 863
+  },
+  "fit_vs_validation": {
+    "ids": 0,
+    "normalized_texts": 0,
+    "frozen_groups": 0,
+    "templates_after_merging": 3
+  },
+  "fit_vs_golden": {
+    "ids": 0,
+    "normalized_texts": 0,
+    "frozen_groups": 0,
+    "templates_after_merging": 7
+  },
+  "validation_vs_golden": {
+    "ids": 0,
+    "normalized_texts": 0,
+    "frozen_groups": 0,
+    "templates_after_merging": 3
+  },
+  "final_vs_golden": {
+    "ids": 0,
+    "normalized_texts": 0,
+    "frozen_groups": 0,
+    "templates_after_merging": 9
+  }
+}

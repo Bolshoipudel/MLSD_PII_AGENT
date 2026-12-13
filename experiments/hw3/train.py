@@ -1,13 +1,32 @@
 """Fine-tune the initial Guard Uni on the HW3 training split."""
 
 import argparse
+import math
+import platform
 from collections import Counter
+from importlib.metadata import version
 from pathlib import Path
 
 from src.pii_improver.detector.common import HERE, check_spans, load
 from src.pii_improver.detector.guard import GuardDetector, windows
 
-from .artifacts import EXPERIMENT, digest, read_rows, write_json
+from .artifacts import PROTOCOL, digest, read_rows, verify_base, write_json
+from .prepare import VALIDATION, check_membership, development_index
+
+
+def check_training_rows(rows, stage):
+    if stage not in {"fit", "final"}:
+        raise ValueError("Недопустимый этап обучения")
+    index = development_index()
+    red = [r for r in rows if r["source"] == "redmadrobot"]
+    check_membership(red, index)
+    expected = {r["id"] for r in index["opt_train"]}
+    if stage == "fit":
+        expected -= set(load(VALIDATION)["validation_ids"])
+    if {r["id"] for r in red} != expected:
+        raise ValueError("Состав Redmadrobot отличается от зафиксированного разбиения")
+    if any(r["source"] not in {"redmadrobot", "synthetic_v3"} for r in rows):
+        raise ValueError("Недопустимый источник обучения")
 
 
 def training_records(rows, config, *, word_splitter=None, max_width=None):
@@ -29,8 +48,7 @@ def training_records(rows, config, *, word_splitter=None, max_width=None):
         intervals = set()
         for offset, text in windows(row["text"], guard["chunk_words"], guard["chunk_overlap"]):
             end = offset + len(text)
-            # Extend train-only windows at gold boundaries rather than train
-            # the cut-off fragment as a negative. Inference windows stay fixed.
+            # В обучении расширяем окно до границ сущности, чтобы не терять её часть.
             while True:
                 intersecting = [
                     e for e in row["entities"] if e["start"] < end and offset < e["end"]
@@ -63,8 +81,7 @@ def training_records(rows, config, *, word_splitter=None, max_width=None):
                         or (max_width is not None and len(selected) > max_width)
                     ):
                         invalid_types.add(entity["type"])
-            # Omit the whole query for this type, preserving other scoped
-            # labels. Unsupported gold must never become a negative example.
+            # Для непредставимого спана исключаем весь тип в окне из функции потерь.
             active = set(row["label_scope"]) - invalid_types
             entities = {key: [] for key, value in labels.items() if value[0] in active}
             for i, entity in enumerate(row["entities"]):
@@ -101,14 +118,15 @@ def training_records(rows, config, *, word_splitter=None, max_width=None):
 def train(data, snapshot, output, device, smoke):
     if output.exists():
         raise FileExistsError(f"Choose a new training output directory: {output}")
-    reference = load(EXPERIMENT / "training-manifest.json")
+    reference = load(PROTOCOL)
     train_hash = digest(data)
-    if train_hash != reference["data_manifest"]["train_sha256"]:
-        raise ValueError("Training input differs from the published HW3 split")
-    base_hash = digest(snapshot / "model.safetensors")
-    if base_hash != reference["base_weights_sha256"]:
-        raise ValueError("Expected the initial Guard Uni weights")
+    stages = {reference["development"][s]["sha256"]: s for s in ("fit", "final")}
+    if train_hash not in stages:
+        raise ValueError("Ожидается fit.jsonl или final.jsonl из opt_train и синтетики")
+    stage = stages[train_hash]
+    base_hash = verify_base(snapshot, reference)
     rows = read_rows(data)
+    check_training_rows(rows, stage)
     config = dict(load(HERE / "config.json"), device=device)
     seed = reference["seed"]
     import torch
@@ -126,14 +144,14 @@ def train(data, snapshot, output, device, smoke):
         f"Train documents: {len(rows)}; windows: {len(records)}; audit: {training_audit}",
         flush=True,
     )
-    # Disable synthetic schema renaming and random entity dropping.
+    # Сохраняем полную разметку и исходные названия типов.
     processor.sampling_config = SamplingConfig(
         synthetic_entity_label_prob=0,
         remove_entities_prob=0,
         remove_entity_prob=0,
         shuffle_entities=False,
     )
-    # Preprocess all windows before optimizing; malformed records must fail.
+    # Проверяем длину каждого окна до обучения.
     for record in records:
         batch = processor.collate_fn_train(
             [(record["input"], record["output"])], max_len=len(record["input"]) + 1
@@ -145,7 +163,6 @@ def train(data, snapshot, output, device, smoke):
     from gliner2.training.trainer import ExtractorTrainer, TrainingConfig
 
     class DeviceTrainer(ExtractorTrainer):
-        # Upstream selects only CUDA/CPU. Explicitly honor the requested MPS.
         def _setup_device(self):
             self.device = torch.device(device)
             self.is_distributed = False
@@ -178,46 +195,69 @@ def train(data, snapshot, output, device, smoke):
         allow_invalid_samples=False,
     )
     output.mkdir(parents=True, exist_ok=False)
-    write_json(
-        output / "manifest.json",
-        {
-            "seed": seed,
-            "config": config,
-            "device": device,
-            "smoke": smoke,
-            "train_sha256": train_hash,
-            "base_weights_sha256": base_hash,
-            "train_documents": len(rows),
-            "train_windows": len(records),
-            "training_audit": training_audit,
-            "epochs": options.num_epochs,
-            "batch_size": options.batch_size,
-            "gradient_accumulation_steps": options.gradient_accumulation_steps,
-            "encoder_lr": options.encoder_lr,
-            "task_lr": options.task_lr,
-            "precision": "float32",
-            "allow_tf32": False,
+    manifest = {
+        "stage": stage,
+        "seed": seed,
+        "base_checkpoint": config["guard"]["revision"],
+        "policy_sha256": reference["policy_sha256"],
+        "device": device,
+        "gpu": torch.cuda.get_device_name() if device == "cuda" else None,
+        "cuda": torch.version.cuda if device == "cuda" else None,
+        "python": platform.python_version(),
+        "packages": {
+            k: version(k) for k in ("gliner2", "torch", "transformers", "huggingface-hub")
         },
-    )
+        "smoke": smoke,
+        "train_sha256": train_hash,
+        "base_weights_sha256": base_hash,
+        "train_documents": len(rows),
+        "train_windows": len(records),
+        "max_width": guard.model.config.max_width,
+        "trainable_parameters": sum(p.numel() for p in guard.model.parameters() if p.requires_grad),
+        "training_audit": training_audit,
+        "epochs": options.num_epochs,
+        "batch_size": options.batch_size,
+        "gradient_accumulation_steps": options.gradient_accumulation_steps,
+        "encoder_lr": options.encoder_lr,
+        "task_lr": options.task_lr,
+        "weight_decay": options.weight_decay,
+        "precision": "float32",
+        "allow_tf32": False,
+    }
+    write_json(output / "manifest.json", dict(manifest, config=config))
     trainer = DeviceTrainer(guard.model, options)
     summary = trainer.train(train_data=records)
-    if summary["total_steps"] < 1:
-        raise RuntimeError("Training produced no optimizer steps")
+    steps = math.ceil(len(records) / (options.batch_size * options.gradient_accumulation_steps))
+    expected_steps = 1 if smoke else steps * options.num_epochs
+    if summary["total_steps"] != expected_steps or (
+        not smoke and summary["total_epochs"] != options.num_epochs
+    ):
+        raise RuntimeError("Число шагов или эпох отличается от ожидаемого")
     checkpoint = output / "checkpoints/final"
     if not (checkpoint / "model.safetensors").is_file():
         raise RuntimeError(f"Training did not write a final checkpoint: {checkpoint}")
-    # No validation loss was measured, so upstream best_metric is +inf.
+    # Валидация выполняется отдельно, тренер возвращает +inf.
     summary["best_metric"] = None
+    if device == "cuda":
+        summary["peak_gpu_memory_bytes"] = torch.cuda.max_memory_allocated()
     write_json(output / "training_summary.json", summary)
     write_json(
-        output / "checkpoint.json", {"weights_sha256": digest(checkpoint / "model.safetensors")}
+        output / "checkpoint.json",
+        {
+            **manifest,
+            "weights_sha256": digest(checkpoint / "model.safetensors"),
+            "total_steps": summary["total_steps"],
+            "total_epochs": summary["total_epochs"],
+            "total_time_seconds": summary["total_time_seconds"],
+            "peak_gpu_memory_bytes": summary.get("peak_gpu_memory_bytes"),
+        },
     )
     print(f"Saved Guard: {checkpoint}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, required=True, help="Prepared train.jsonl")
+    parser.add_argument("--data", type=Path, required=True, help="fit.jsonl или final.jsonl")
     parser.add_argument("--base", type=Path, required=True, help="Initial local Guard Uni snapshot")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda", "mps"), default="cuda")
