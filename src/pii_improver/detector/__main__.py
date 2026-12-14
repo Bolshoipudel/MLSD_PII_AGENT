@@ -36,14 +36,11 @@ def main():
                 ignore_patterns=["best/**", "final/**", "checkpoint-*/**"],
             )
         )
+    experiment = HERE.parents[2] / "experiments/hw3"
     expected = (
-        load(args.weights_manifest or HERE.parents[2] / "experiments/hw3" / "checkpoint.json")[
-            "weights_sha256"
-        ]
+        load(args.weights_manifest or experiment / "results/final.json")["weights_sha256"]
         if args.variant == "finetuned"
-        else load(HERE.parents[2] / "experiments/hw3" / "training-manifest.json")[
-            "base_weights_sha256"
-        ]
+        else load(experiment / "protocol.json")["base_files_sha256"]["model.safetensors"]
     )
     weights = snapshot / "model.safetensors"
     if not weights.is_file():

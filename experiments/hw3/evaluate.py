@@ -13,7 +13,7 @@ from src.pii_improver.detector.harmonize import harmonize_record
 from src.pii_improver.detector.hybrid import HybridDetector
 from src.pii_improver.detector.rules import RegexDetector
 
-from .artifacts import PROTOCOL, digest, read_rows, verify_base, write_json
+from .artifacts import PROTOCOL, digest, read_rows, verify_base, verify_trained, write_json
 from .prepare import development_rows
 from .score import document_counts, metrics, show, split_counts
 
@@ -46,19 +46,7 @@ def evaluation_rows(data, dataset):
 
 def verify_checkpoint(trained, dataset, protocol):
     stage = "fit" if dataset == "validation" else "final"
-    reference = load(trained.parent.parent / "checkpoint.json")
-    if (
-        reference["smoke"]
-        or reference["stage"] != stage
-        or reference["policy_sha256"] != protocol["policy_sha256"]
-        or reference["train_sha256"] != protocol["development"][stage]["sha256"]
-        or reference["base_weights_sha256"] != protocol["base_files_sha256"]["model.safetensors"]
-        or reference["weights_sha256"] != digest(trained / "model.safetensors")
-    ):
-        raise ValueError(f"Для {dataset} нужны проверенные веса этапа {stage}")
-    if digest(trained / "tokenizer.json") != protocol["base_files_sha256"]["tokenizer.json"]:
-        raise ValueError("Токенизатор дообученной модели отличается от исходного")
-    return reference
+    return verify_trained(trained, stage, protocol)
 
 
 def diagnostics(rows, predictions):

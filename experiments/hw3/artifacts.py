@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from src.pii_improver.detector.common import HERE
+from src.pii_improver.detector.common import HERE, load
 
 EXPERIMENT = Path(__file__).resolve().parent
 PROTOCOL = EXPERIMENT / "protocol.json"
@@ -24,6 +24,22 @@ def verify_base(snapshot, protocol):
         if digest(snapshot / name) != expected:
             raise ValueError(f"Файл исходного Guard отличается от зафиксированного: {name}")
     return protocol["base_files_sha256"]["model.safetensors"]
+
+
+def verify_trained(trained, stage, protocol):
+    reference = load(trained.parent.parent / "checkpoint.json")
+    if (
+        reference["smoke"]
+        or reference["stage"] != stage
+        or reference["policy_sha256"] != protocol["policy_sha256"]
+        or reference["train_sha256"] != protocol["development"][stage]["sha256"]
+        or reference["base_weights_sha256"] != protocol["base_files_sha256"]["model.safetensors"]
+        or reference["weights_sha256"] != digest(trained / "model.safetensors")
+    ):
+        raise ValueError(f"Нужны проверенные веса этапа {stage}")
+    if digest(trained / "tokenizer.json") != protocol["base_files_sha256"]["tokenizer.json"]:
+        raise ValueError("Токенизатор дообученной модели отличается от исходного")
+    return reference
 
 
 def read_rows(path):

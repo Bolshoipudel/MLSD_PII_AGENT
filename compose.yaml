@@ -1,0 +1,41 @@
+services:
+  weights:
+    build:
+      context: .
+      target: weights
+    volumes:
+      - ${PII_BASE_DIR:-./models/guard-uni}:/app/models/guard-uni
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+
+  detector:
+    image: ${COMPOSE_PROJECT_NAME}-detector:cpu
+    pull_policy: never
+    build:
+      context: .
+      target: detector
+    depends_on:
+      weights:
+        condition: service_completed_successfully
+    command: ["--device", "cpu", "--capacity", "1"]
+    ports:
+      - "127.0.0.1:${PII_PORT:-8000}:8000"
+    volumes:
+      - ${PII_BASE_DIR:-./models/guard-uni}:/app/models/guard-uni:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
