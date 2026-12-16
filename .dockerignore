@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!experiments/hw3/artifacts.py
+!experiments/hw3/protocol.json
+!experiments/hw3/results/cuda-constraints.txt
+!experiments/hw4/fetch_model.py
+!src/pii_improver/__init__.py
+!src/pii_improver/detector/*.py
+!src/pii_improver/detector/*.json
+!src/pii_improver/detector/requirements.txt
+!src/pii_improver/service/*.py
