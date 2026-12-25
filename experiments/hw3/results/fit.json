@@ -1,0 +1,50 @@
+{
+  "stage": "fit",
+  "seed": 42,
+  "base_checkpoint": "5644cdb7c953463fa3a370e76617c03c2dd29f92",
+  "policy_sha256": {
+    "config.json": "626d7229f37026fef4f9708c1b3b5b9253f883cfdae0eb5bd0d504a9542d20b1",
+    "rules.json": "ea5fed6ef44688800b25ae4b65fdf484d532065781504a2cf95ef082c7b74141"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+  "cuda": "13.2",
+  "python": "3.12.3",
+  "packages": {
+    "gliner2": "2.1.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.2"
+  },
+  "smoke": false,
+  "train_sha256": "9417908b123a3d940a7f718088b2df10735bcc4284220c96db99e265bddcf4c2",
+  "base_weights_sha256": "5910d0e975ba623be8b9e02c55846fbcb9a63312b5a7548f7aca7deda3a50440",
+  "train_documents": 2825,
+  "train_windows": 3063,
+  "max_width": 12,
+  "trainable_parameters": 146941205,
+  "training_audit": {
+    "excluded_gold_by_type": {
+      "URL": 91,
+      "SNILS": 1,
+      "ADDRESS": 48,
+      "IP_ADDRESS": 29,
+      "OMS": 3,
+      "CREDIT_CARD": 1
+    },
+    "policy": "mask a type in a window if any gold is outside word boundaries/max_width"
+  },
+  "epochs": 3,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "encoder_lr": 1e-05,
+  "task_lr": 5e-05,
+  "weight_decay": 0.01,
+  "precision": "float32",
+  "allow_tf32": false,
+  "weights_sha256": "86d7d5ae21d29a54a41a29d23f6bed34405ba9bd4b27e208131df1e8439b3063",
+  "total_steps": 1149,
+  "total_epochs": 3,
+  "total_time_seconds": 1058.2355437278748,
+  "peak_gpu_memory_bytes": 3552982016
+}

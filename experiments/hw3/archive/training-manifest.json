@@ -1,0 +1,62 @@
+{
+  "base_checkpoint": "5644cdb7c953463fa3a370e76617c03c2dd29f92",
+  "base_weights_sha256": "5910d0e975ba623be8b9e02c55846fbcb9a63312b5a7548f7aca7deda3a50440",
+  "data_manifest": {
+    "redmadrobot_validation_sha256": "f798d8b68951606b0f2fc43ad6b23f134e776fd84e684b7fd9820efda73018a4",
+    "seed": 42,
+    "source_counts": {
+      "redmadrobot": 1988,
+      "synthetic_v3": 1250
+    },
+    "synthetic_negatives_sha256": "f0975985fe929339b061f5c7b6624738951f32f86e647cfdc0ded24d0b16e42a",
+    "synthetic_source_sha256": "ea99d783232c463309d3c01e14e09a4ac69497b658530a824c21478b49776afb",
+    "team_split_sha256": "e2b04ee84aac224aa1345765efc244da88a56dcc325708c12ae413c0670c8a4d",
+    "train_documents": 3238,
+    "train_label_counts": {
+      "ADDRESS": 685,
+      "BIRTH_CERTIFICATE": 286,
+      "CREDIT_CARD": 194,
+      "CVC": 50,
+      "DRIVER_LICENSE": 309,
+      "EMAIL": 463,
+      "INN": 234,
+      "IP_ADDRESS": 158,
+      "KPP": 50,
+      "MILITARY_ID": 240,
+      "OGRN": 50,
+      "OGRNIP": 50,
+      "OMS": 169,
+      "PASSPORT": 404,
+      "PERSON": 624,
+      "PHONE": 187,
+      "SNILS": 208,
+      "TOKEN": 50,
+      "URL": 189
+    },
+    "train_sha256": "c842bebdd2a34638037a1f1f7bcfe69865b7f91c49e90ec0b62c7d98002ef22d",
+    "validation_documents": 427
+  },
+  "device": "cuda",
+  "seed": 42,
+  "smoke": false,
+  "training": {
+    "accumulation": 8,
+    "batch_size": 1,
+    "encoder_lr": 1e-05,
+    "epochs": 3,
+    "precision": "float32",
+    "task_lr": 5e-05
+  },
+  "training_audit": {
+    "excluded_gold_by_type": {
+      "ADDRESS": 51,
+      "CREDIT_CARD": 1,
+      "IP_ADDRESS": 33,
+      "OMS": 5,
+      "SNILS": 6,
+      "URL": 113
+    },
+    "policy": "mask a type in a window if any gold is outside word boundaries/max_width"
+  },
+  "training_windows": 3550
+}

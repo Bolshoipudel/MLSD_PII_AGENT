@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "base_checkpoint": "5644cdb7c953463fa3a370e76617c03c2dd29f92",
+  "policy_sha256": {
+    "config.json": "626d7229f37026fef4f9708c1b3b5b9253f883cfdae0eb5bd0d504a9542d20b1",
+    "rules.json": "ea5fed6ef44688800b25ae4b65fdf484d532065781504a2cf95ef082c7b74141"
+  },
+  "base_files_sha256": {
+    "config.json": "95dce31584357f313d1e81782a2194095b8511e3a37e8c8301cd1844e85f7c3b",
+    "encoder_config/config.json": "71ca43ea501c77ee0fb7109179a454c1ed4721366fd1635f7dc3aed77aea4553",
+    "tokenizer_config.json": "fda64aeb0cffe03674c49592032460d651f09a29be83ba5be9d7f2f118daae06",
+    "tokenizer.json": "b71cf441ac63c636686a771c74758b9d5d42c1fbea57eecd63bc567774d9ccc9",
+    "model.safetensors": "5910d0e975ba623be8b9e02c55846fbcb9a63312b5a7548f7aca7deda3a50440"
+  },
+  "development": {
+    "fit": {
+      "documents": 2825,
+      "sha256": "9417908b123a3d940a7f718088b2df10735bcc4284220c96db99e265bddcf4c2",
+      "redmadrobot_groups": 1469,
+      "synthetic": 1250
+    },
+    "validation": {
+      "documents": 403,
+      "sha256": "24150fbbb4fa570f89e95c2a3e63830b2374890b312bbde5a2d28e4de666e723",
+      "redmadrobot_groups": 386,
+      "synthetic": 0
+    },
+    "final": {
+      "documents": 3228,
+      "sha256": "75f57eee01658f566ecf2e4ac4215f4d2a5fcbefb8d259df12f3609fd50a7ae8",
+      "redmadrobot_groups": 1855,
+      "synthetic": 1250
+    }
+  },
+  "golden": {
+    "documents": 863,
+    "sha256": "8a5eecf77ddbfec6b60dacadb302692cac198eb547a4f4574b64c849c6d4b9c5"
+  },
+  "pii_bench": {
+    "documents": 1810,
+    "sha256": "eeddfc31299e5a467c27056b679038f00902da0388248e60a1ca046749e91563"
+  }
+}

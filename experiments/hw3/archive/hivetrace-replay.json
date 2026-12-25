@@ -1,0 +1,1570 @@
+{
+  "conflicts": {
+    "after": [
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "INN",
+        "rule_exact": true,
+        "rule_id": "card"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "KPP",
+        "rule_exact": true,
+        "rule_id": "card"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "OGRN",
+        "rule_exact": false,
+        "rule_id": "card"
+      },
+      {
+        "count": 2,
+        "model_exact": true,
+        "model_type": "OGRN",
+        "rule_exact": false,
+        "rule_id": "card"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "OGRNIP",
+        "rule_exact": false,
+        "rule_id": "card"
+      },
+      {
+        "count": 3,
+        "model_exact": false,
+        "model_type": "OGRNIP",
+        "rule_exact": true,
+        "rule_id": "card"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "OGRNIP",
+        "rule_exact": true,
+        "rule_id": "ogrn"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "CREDIT_CARD",
+        "rule_exact": true,
+        "rule_id": "ogrnip"
+      }
+    ],
+    "before": [
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": false,
+        "rule_id": "card"
+      },
+      {
+        "count": 9,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": true,
+        "rule_id": "card"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "SNILS",
+        "rule_exact": false,
+        "rule_id": "card"
+      },
+      {
+        "count": 2,
+        "model_exact": false,
+        "model_type": "CREDIT_CARD",
+        "rule_exact": true,
+        "rule_id": "inn"
+      },
+      {
+        "count": 1,
+        "model_exact": false,
+        "model_type": "KPP",
+        "rule_exact": true,
+        "rule_id": "inn"
+      },
+      {
+        "count": 94,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": true,
+        "rule_id": "inn"
+      },
+      {
+        "count": 13,
+        "model_exact": false,
+        "model_type": "SNILS",
+        "rule_exact": true,
+        "rule_id": "inn"
+      },
+      {
+        "count": 5,
+        "model_exact": false,
+        "model_type": "CREDIT_CARD",
+        "rule_exact": true,
+        "rule_id": "ogrn"
+      },
+      {
+        "count": 60,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": true,
+        "rule_id": "ogrn"
+      },
+      {
+        "count": 41,
+        "model_exact": false,
+        "model_type": "CREDIT_CARD",
+        "rule_exact": true,
+        "rule_id": "ogrnip"
+      },
+      {
+        "count": 19,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": true,
+        "rule_id": "ogrnip"
+      },
+      {
+        "count": 17,
+        "model_exact": false,
+        "model_type": "SNILS",
+        "rule_exact": true,
+        "rule_id": "ogrnip"
+      },
+      {
+        "count": 3,
+        "model_exact": false,
+        "model_type": "CREDIT_CARD",
+        "rule_exact": true,
+        "rule_id": "snils"
+      },
+      {
+        "count": 59,
+        "model_exact": false,
+        "model_type": "PHONE",
+        "rule_exact": true,
+        "rule_id": "snils"
+      }
+    ]
+  },
+  "data_sha256": "eeddfc31299e5a467c27056b679038f00902da0388248e60a1ca046749e91563",
+  "documents": 1810,
+  "input_predictions_sha256": {
+    "guard_after.jsonl": "aee052ad8fd7c2014203c8f984d6b872d9afb2b92c5663a07f51d6f397bc2e00",
+    "guard_before.jsonl": "db9da1b7491adc0009dc7243c90d4251cca4bf889f60308cabe65a97cc3a7f58",
+    "guard_regex_after.jsonl": "3a326fb27c676de42ad5bd5e5330d22ba2301427d17b2fa1b047fb8b11e642d1",
+    "guard_regex_before.jsonl": "d9876d888ca1cccd9b40f4f38977b197756d90ef69c92988918ec1953353eced"
+  },
+  "metrics": {
+    "checksum_after": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.913767019667171,
+          "fn": 157,
+          "fp": 128,
+          "precision": 0.9218559218559218,
+          "recall": 0.9058188362327535,
+          "support": 1667,
+          "tp": 1510
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.7089337175792507,
+          "fn": 53,
+          "fp": 48,
+          "precision": 0.7192982456140351,
+          "recall": 0.6988636363636364,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 123
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.9787234042553191,
+          "fn": 0,
+          "fp": 4,
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 92
+        },
+        "CVC": {
+          "f1": 0.95,
+          "fn": 1,
+          "fp": 7,
+          "precision": 0.9156626506024096,
+          "recall": 0.987012987012987,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 76
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.9874476987447699,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.9752066115702479,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 118
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.9533678756476683,
+          "fn": 2,
+          "fp": 7,
+          "precision": 0.9292929292929293,
+          "recall": 0.9787234042553191,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 92
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.9248554913294798,
+          "fn": 13,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8602150537634409,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 80
+        },
+        "OGRNIP": {
+          "f1": 0.9826589595375722,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9883720930232558,
+          "recall": 0.9770114942528736,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 85
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.7630522088353414,
+          "fn": 25,
+          "fp": 34,
+          "precision": 0.7364341085271318,
+          "recall": 0.7916666666666666,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 95
+        },
+        "PERSON": {
+          "f1": 0.9655172413793104,
+          "fn": 4,
+          "fp": 12,
+          "precision": 0.9491525423728814,
+          "recall": 0.9824561403508771,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 224
+        },
+        "PHONE": {
+          "f1": 0.9862385321100917,
+          "fn": 2,
+          "fp": 4,
+          "precision": 0.9817351598173516,
+          "recall": 0.9907834101382489,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 215
+        },
+        "SNILS": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 97
+        },
+        "TOKEN": {
+          "f1": 0.5594405594405595,
+          "fn": 55,
+          "fp": 8,
+          "precision": 0.8333333333333334,
+          "recall": 0.42105263157894735,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 40
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.03968253968253968,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 15,
+      "micro": {
+        "f1": 0.913767019667171,
+        "fn": 157,
+        "fp": 128,
+        "precision": 0.9218559218559218,
+        "recall": 0.9058188362327535,
+        "support": 1667,
+        "tp": 1510
+      },
+      "outside_scope_predictions": 0,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    },
+    "checksum_before": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.605827377680044,
+          "fn": 565,
+          "fp": 869,
+          "precision": 0.5591070522577372,
+          "recall": 0.6610677864427115,
+          "support": 1667,
+          "tp": 1102
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.26534653465346536,
+          "fn": 109,
+          "fp": 262,
+          "precision": 0.20364741641337386,
+          "recall": 0.3806818181818182,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 67
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.38333333333333336,
+          "fn": 0,
+          "fp": 296,
+          "precision": 0.23711340206185566,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 92
+        },
+        "CVC": {
+          "f1": 0.0,
+          "fn": 77,
+          "fp": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 0
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 0.9971181556195965,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.9942528735632183,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.9785407725321889,
+          "fn": 4,
+          "fp": 1,
+          "precision": 0.991304347826087,
+          "recall": 0.9661016949152542,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 114
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.020202020202020204,
+          "fn": 93,
+          "fp": 4,
+          "precision": 0.2,
+          "recall": 0.010638297872340425,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 1
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.8214285714285714,
+          "fn": 24,
+          "fp": 6,
+          "precision": 0.92,
+          "recall": 0.7419354838709677,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 69
+        },
+        "OGRNIP": {
+          "f1": 0.9518072289156626,
+          "fn": 8,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9080459770114943,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 79
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.0,
+          "fn": 120,
+          "fp": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 0
+        },
+        "PERSON": {
+          "f1": 0.8333333333333334,
+          "fn": 8,
+          "fp": 80,
+          "precision": 0.7333333333333333,
+          "recall": 0.9649122807017544,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 220
+        },
+        "PHONE": {
+          "f1": 0.8278529980657641,
+          "fn": 3,
+          "fp": 86,
+          "precision": 0.7133333333333334,
+          "recall": 0.9861751152073732,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 214
+        },
+        "SNILS": {
+          "f1": 0.5196850393700787,
+          "fn": 31,
+          "fp": 91,
+          "precision": 0.42038216560509556,
+          "recall": 0.6804123711340206,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 66
+        },
+        "TOKEN": {
+          "f1": 0.13725490196078433,
+          "fn": 88,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.07368421052631578,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 7
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.11375661375661375,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 43,
+      "micro": {
+        "f1": 0.605827377680044,
+        "fn": 565,
+        "fp": 869,
+        "precision": 0.5591070522577372,
+        "recall": 0.6610677864427115,
+        "support": 1667,
+        "tp": 1102
+      },
+      "outside_scope_predictions": 1,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    },
+    "guard_after": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.9035997559487492,
+          "fn": 186,
+          "fp": 130,
+          "precision": 0.9193047796399751,
+          "recall": 0.8884223155368927,
+          "support": 1667,
+          "tp": 1481
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.7130434782608696,
+          "fn": 53,
+          "fp": 46,
+          "precision": 0.727810650887574,
+          "recall": 0.6988636363636364,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 123
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.84472049689441,
+          "fn": 24,
+          "fp": 1,
+          "precision": 0.9855072463768116,
+          "recall": 0.7391304347826086,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 68
+        },
+        "CVC": {
+          "f1": 0.95,
+          "fn": 1,
+          "fp": 7,
+          "precision": 0.9156626506024096,
+          "recall": 0.987012987012987,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 76
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.9833333333333333,
+          "fn": 0,
+          "fp": 4,
+          "precision": 0.9672131147540983,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 118
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.9484536082474226,
+          "fn": 2,
+          "fp": 8,
+          "precision": 0.92,
+          "recall": 0.9787234042553191,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 92
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.9195402298850575,
+          "fn": 13,
+          "fp": 1,
+          "precision": 0.9876543209876543,
+          "recall": 0.8602150537634409,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 80
+        },
+        "OGRNIP": {
+          "f1": 0.9491525423728814,
+          "fn": 3,
+          "fp": 6,
+          "precision": 0.9333333333333333,
+          "recall": 0.9655172413793104,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 84
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.7630522088353414,
+          "fn": 25,
+          "fp": 34,
+          "precision": 0.7364341085271318,
+          "recall": 0.7916666666666666,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 95
+        },
+        "PERSON": {
+          "f1": 0.9655172413793104,
+          "fn": 4,
+          "fp": 12,
+          "precision": 0.9491525423728814,
+          "recall": 0.9824561403508771,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 224
+        },
+        "PHONE": {
+          "f1": 0.9814814814814815,
+          "fn": 5,
+          "fp": 3,
+          "precision": 0.986046511627907,
+          "recall": 0.9769585253456221,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 212
+        },
+        "SNILS": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 97
+        },
+        "TOKEN": {
+          "f1": 0.5492957746478874,
+          "fn": 56,
+          "fp": 8,
+          "precision": 0.8297872340425532,
+          "recall": 0.4105263157894737,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 39
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.037037037037037035,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 14,
+      "micro": {
+        "f1": 0.9035997559487492,
+        "fn": 186,
+        "fp": 130,
+        "precision": 0.9193047796399751,
+        "recall": 0.8884223155368927,
+        "support": 1667,
+        "tp": 1481
+      },
+      "outside_scope_predictions": 0,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    },
+    "guard_before": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.42154696132596686,
+          "fn": 904,
+          "fp": 1190,
+          "precision": 0.3906810035842294,
+          "recall": 0.45770845830833834,
+          "support": 1667,
+          "tp": 763
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.2664015904572565,
+          "fn": 109,
+          "fp": 260,
+          "precision": 0.20489296636085627,
+          "recall": 0.3806818181818182,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 67
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.3192307692307692,
+          "fn": 9,
+          "fp": 345,
+          "precision": 0.1939252336448598,
+          "recall": 0.9021739130434783,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 83
+        },
+        "CVC": {
+          "f1": 0.0,
+          "fn": 77,
+          "fp": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 0
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 0.9971181556195965,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.9942528735632183,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.0,
+          "fn": 118,
+          "fp": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 0
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.02,
+          "fn": 93,
+          "fp": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.010638297872340425,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 1
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.0,
+          "fn": 93,
+          "fp": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 0
+        },
+        "OGRNIP": {
+          "f1": 0.0,
+          "fn": 87,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 0
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.0,
+          "fn": 120,
+          "fp": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 0
+        },
+        "PERSON": {
+          "f1": 0.8333333333333334,
+          "fn": 8,
+          "fp": 80,
+          "precision": 0.7333333333333333,
+          "recall": 0.9649122807017544,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 220
+        },
+        "PHONE": {
+          "f1": 0.5638998682476943,
+          "fn": 3,
+          "fp": 328,
+          "precision": 0.3948339483394834,
+          "recall": 0.9861751152073732,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 214
+        },
+        "SNILS": {
+          "f1": 0.044642857142857144,
+          "fn": 92,
+          "fp": 122,
+          "precision": 0.03937007874015748,
+          "recall": 0.05154639175257732,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 5
+        },
+        "TOKEN": {
+          "f1": 0.0,
+          "fn": 95,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 0
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.1111111111111111,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 42,
+      "micro": {
+        "f1": 0.42154696132596686,
+        "fn": 904,
+        "fp": 1190,
+        "precision": 0.3906810035842294,
+        "recall": 0.45770845830833834,
+        "support": 1667,
+        "tp": 763
+      },
+      "outside_scope_predictions": 1,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    },
+    "hybrid_after": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.9107413010590015,
+          "fn": 162,
+          "fp": 133,
+          "precision": 0.9188034188034188,
+          "recall": 0.9028194361127775,
+          "support": 1667,
+          "tp": 1505
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.7089337175792507,
+          "fn": 53,
+          "fp": 48,
+          "precision": 0.7192982456140351,
+          "recall": 0.6988636363636364,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 123
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.9666666666666667,
+          "fn": 5,
+          "fp": 1,
+          "precision": 0.9886363636363636,
+          "recall": 0.9456521739130435,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 87
+        },
+        "CVC": {
+          "f1": 0.95,
+          "fn": 1,
+          "fp": 7,
+          "precision": 0.9156626506024096,
+          "recall": 0.987012987012987,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 76
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.9833333333333333,
+          "fn": 0,
+          "fp": 4,
+          "precision": 0.9672131147540983,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 118
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.9484536082474226,
+          "fn": 2,
+          "fp": 8,
+          "precision": 0.92,
+          "recall": 0.9787234042553191,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 92
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.9257142857142857,
+          "fn": 12,
+          "fp": 1,
+          "precision": 0.9878048780487805,
+          "recall": 0.8709677419354839,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 81
+        },
+        "OGRNIP": {
+          "f1": 0.9491525423728814,
+          "fn": 3,
+          "fp": 6,
+          "precision": 0.9333333333333333,
+          "recall": 0.9655172413793104,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 84
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.7630522088353414,
+          "fn": 25,
+          "fp": 34,
+          "precision": 0.7364341085271318,
+          "recall": 0.7916666666666666,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 95
+        },
+        "PERSON": {
+          "f1": 0.9655172413793104,
+          "fn": 4,
+          "fp": 12,
+          "precision": 0.9491525423728814,
+          "recall": 0.9824561403508771,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 224
+        },
+        "PHONE": {
+          "f1": 0.9862385321100917,
+          "fn": 2,
+          "fp": 4,
+          "precision": 0.9817351598173516,
+          "recall": 0.9907834101382489,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 215
+        },
+        "SNILS": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 97
+        },
+        "TOKEN": {
+          "f1": 0.5594405594405595,
+          "fn": 55,
+          "fp": 8,
+          "precision": 0.8333333333333334,
+          "recall": 0.42105263157894735,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 40
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.03968253968253968,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 15,
+      "micro": {
+        "f1": 0.9107413010590015,
+        "fn": 162,
+        "fp": 133,
+        "precision": 0.9188034188034188,
+        "recall": 0.9028194361127775,
+        "support": 1667,
+        "tp": 1505
+      },
+      "outside_scope_predictions": 0,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    },
+    "hybrid_before": {
+      "by_source": {
+        "hivetrace": {
+          "f1": 0.42868920032976093,
+          "fn": 887,
+          "fp": 1192,
+          "precision": 0.39553752535496955,
+          "recall": 0.46790641871625677,
+          "support": 1667,
+          "tp": 780
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.26534653465346536,
+          "fn": 109,
+          "fp": 262,
+          "precision": 0.20364741641337386,
+          "recall": 0.3806818181818182,
+          "scoped_documents": 1810,
+          "support": 176,
+          "tp": 67
+        },
+        "BIRTH_CERTIFICATE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "CREDIT_CARD": {
+          "f1": 0.3192307692307692,
+          "fn": 9,
+          "fp": 345,
+          "precision": 0.1939252336448598,
+          "recall": 0.9021739130434783,
+          "scoped_documents": 1810,
+          "support": 92,
+          "tp": 83
+        },
+        "CVC": {
+          "f1": 0.0,
+          "fn": 77,
+          "fp": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 77,
+          "tp": 0
+        },
+        "DRIVER_LICENSE": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "EMAIL": {
+          "f1": 0.9971181556195965,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.9942528735632183,
+          "recall": 1.0,
+          "scoped_documents": 1810,
+          "support": 173,
+          "tp": 173
+        },
+        "INN": {
+          "f1": 0.06504065040650407,
+          "fn": 114,
+          "fp": 1,
+          "precision": 0.8,
+          "recall": 0.03389830508474576,
+          "scoped_documents": 1810,
+          "support": 118,
+          "tp": 4
+        },
+        "IP_ADDRESS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "KPP": {
+          "f1": 0.02,
+          "fn": 93,
+          "fp": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.010638297872340425,
+          "scoped_documents": 1810,
+          "support": 94,
+          "tp": 1
+        },
+        "MILITARY_ID": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "OGRN": {
+          "f1": 0.07766990291262135,
+          "fn": 89,
+          "fp": 6,
+          "precision": 0.4,
+          "recall": 0.043010752688172046,
+          "scoped_documents": 1810,
+          "support": 93,
+          "tp": 4
+        },
+        "OGRNIP": {
+          "f1": 0.0449438202247191,
+          "fn": 85,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022988505747126436,
+          "scoped_documents": 1810,
+          "support": 87,
+          "tp": 2
+        },
+        "OMS": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        },
+        "PASSPORT": {
+          "f1": 0.0,
+          "fn": 120,
+          "fp": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 1810,
+          "support": 120,
+          "tp": 0
+        },
+        "PERSON": {
+          "f1": 0.8333333333333334,
+          "fn": 8,
+          "fp": 80,
+          "precision": 0.7333333333333333,
+          "recall": 0.9649122807017544,
+          "scoped_documents": 1810,
+          "support": 228,
+          "tp": 220
+        },
+        "PHONE": {
+          "f1": 0.5638998682476943,
+          "fn": 3,
+          "fp": 328,
+          "precision": 0.3948339483394834,
+          "recall": 0.9861751152073732,
+          "scoped_documents": 1810,
+          "support": 217,
+          "tp": 214
+        },
+        "SNILS": {
+          "f1": 0.044642857142857144,
+          "fn": 92,
+          "fp": 122,
+          "precision": 0.03937007874015748,
+          "recall": 0.05154639175257732,
+          "scoped_documents": 1810,
+          "support": 97,
+          "tp": 5
+        },
+        "TOKEN": {
+          "f1": 0.13725490196078433,
+          "fn": 88,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.07368421052631578,
+          "scoped_documents": 1810,
+          "support": 95,
+          "tp": 7
+        },
+        "URL": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "scoped_documents": 0,
+          "support": 0,
+          "tp": 0
+        }
+      },
+      "clean_document_fp_rate": 0.11375661375661375,
+      "clean_documents": 378,
+      "false_positive_clean_documents": 43,
+      "micro": {
+        "f1": 0.42868920032976093,
+        "fn": 887,
+        "fp": 1192,
+        "precision": 0.39553752535496955,
+        "recall": 0.46790641871625677,
+        "support": 1667,
+        "tp": 780
+      },
+      "outside_scope_predictions": 1,
+      "scope_policy": "Exclude predictions outside the source annotation scope; not privacy assurance",
+      "zero_division": "0.0; absent clean-document denominator is null"
+    }
+  },
+  "paired": [
+    {
+      "after": "guard_after",
+      "before": "guard_before",
+      "changed_documents": 952,
+      "ci95": [
+        0.46238797609194626,
+        0.5022831368143305
+      ],
+      "delta_f1": 0.48205279462278233,
+      "fixed_fn": 749,
+      "fixed_fp": 1152,
+      "introduced_fn": 31,
+      "introduced_fp": 92,
+      "lost_tp": 31
+    },
+    {
+      "after": "hybrid_after",
+      "before": "hybrid_before",
+      "changed_documents": 933,
+      "ci95": [
+        0.4623581271430572,
+        0.5020965030759137
+      ],
+      "delta_f1": 0.4820521007292406,
+      "fixed_fn": 749,
+      "fixed_fp": 1151,
+      "introduced_fn": 24,
+      "introduced_fp": 92,
+      "lost_tp": 24
+    },
+    {
+      "after": "hybrid_after",
+      "before": "guard_after",
+      "changed_documents": 27,
+      "ci95": [
+        0.004232942269700476,
+        0.01007528924832231
+      ],
+      "delta_f1": 0.007141545110252334,
+      "fixed_fn": 24,
+      "fixed_fp": 0,
+      "introduced_fn": 0,
+      "introduced_fp": 3,
+      "lost_tp": 0
+    },
+    {
+      "after": "checksum_before",
+      "before": "hybrid_before",
+      "changed_documents": 316,
+      "ci95": [
+        0.16392492687313873,
+        0.1902510318506515
+      ],
+      "delta_f1": 0.1771381773502831,
+      "fixed_fn": 322,
+      "fixed_fp": 325,
+      "introduced_fn": 0,
+      "introduced_fp": 2,
+      "lost_tp": 0
+    },
+    {
+      "after": "checksum_after",
+      "before": "hybrid_after",
+      "changed_documents": 11,
+      "ci95": [
+        -0.0005958189977281897,
+        0.006626755892347601
+      ],
+      "delta_f1": 0.00302571860816947,
+      "fixed_fn": 7,
+      "fixed_fp": 9,
+      "introduced_fn": 2,
+      "introduced_fp": 4,
+      "lost_tp": 2
+    }
+  ],
+  "rules_sha256": "ea5fed6ef44688800b25ae4b65fdf484d532065781504a2cf95ef082c7b74141"
+}
