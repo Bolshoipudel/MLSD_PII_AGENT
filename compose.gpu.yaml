@@ -1,0 +1,14 @@
+services:
+  detector:
+    image: ${COMPOSE_PROJECT_NAME}-detector:cuda
+    build:
+      args:
+        DEVICE: cuda
+    command: ["--device", "cuda", "--capacity", "8"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

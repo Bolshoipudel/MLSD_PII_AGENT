@@ -1,0 +1,17 @@
+services:
+  detector:
+    environment:
+      PII_TRAINED: /app/trained/checkpoints/final
+    volumes:
+      - type: bind
+        source: ${PII_TRAINED_DIR:-./runs/hw3-local/final}/checkpoint.json
+        target: /app/trained/checkpoint.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PII_TRAINED_DIR:-./runs/hw3-local/final}/checkpoints/final
+        target: /app/trained/checkpoints/final
+        read_only: true
+        bind:
+          create_host_path: false
